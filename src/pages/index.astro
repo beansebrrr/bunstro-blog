@@ -1,4 +1,5 @@
 ---
+import Greeting from "../components/Greeting"
 import BaseLayout from "../layouts/BaseLayout.astro"
 ---
 
@@ -7,4 +8,6 @@ import BaseLayout from "../layouts/BaseLayout.astro"
 	<p>
 		Welcome to Bunstro
 	</p>
+	<Greeting messages={["Hi", "Hello", "Suh", "Sup", "Hola", "Heya"]} client:load />
+	
 </BaseLayout>
