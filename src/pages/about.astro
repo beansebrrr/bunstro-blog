@@ -1,27 +1,31 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro"
 
+const pageTitle = "About me"
+
+const beanse = {
+	username: "Beanse",
+	country: "UAE",
+	occupation: "Student",
+	hobbies: [
+		"singing",
+		"playing guitar",
+		"games",
+		"drawing",
+		"learning about webdev",
+	]
+}
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>About | Bunstro</title>
-	</head>
-	<body>
-    <nav>
-			<ul>
-				<li><a href="/">Home</a></li>
-				<li><a href="/about">About</a></li>
-				<li><a href="/blog">Blog</a></li>
-			</ul>
-		</nav>
-		<h1>About</h1>
-		<p>
-			Dis a blog using Bun and Astro
-		</p>
-	</body>
-</html>
+<BaseLayout pageTitle={pageTitle}>
+	<h1>{pageTitle}</h1>
+	<p>
+		Hi I'm {beanse.username}, a {beanse.occupation} currently in the {beanse.country}!
+	</p>
+	<p>
+		I gots a buncha hobbies, including:
+	</p>
+	<ul>
+		{beanse.hobbies.map(hobby => <li>{hobby}</li>)}
+	</ul>
+</BaseLayout>

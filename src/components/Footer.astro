@@ -1,0 +1,29 @@
+---
+import SocialsAnchor from "./SocialsAnchor.astro"
+
+const socials = [
+  {
+    platform: "github",
+    username: "beansebrrr"
+  },
+  {
+    platform: "instagram",
+    username: "beansebrrr"
+  },
+  {
+    platform: "github",
+    username: "beansebrrr"
+  },
+]
+---
+
+<footer>
+  <p>Follow me on:</p>
+  <ul>
+    {socials.map(social =>
+      <li>
+        <SocialsAnchor platform={social.platform} username={social.username} />
+      </li>
+    )}
+  </ul>
+</footer>
